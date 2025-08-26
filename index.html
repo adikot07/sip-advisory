@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SIP Advisory</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    :root {
+      --text-dark: #2d3543;
+      --accent: #ff4a4a;
+      --bg: #fdfdf7;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text-dark);
+      scroll-behavior: smooth;
+    }
+
+    section {
+      max-width: 1200px;
+      margin: auto;
+      padding: 100px 40px;
+    }
+
+    /* Added padding-bottom to the last section for extra space at the end of the page */
+    section:last-of-type {
+      padding-bottom: 10px; /* Increased bottom padding for more gap */
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .hero-text h1 {
+      font-size: 48px;
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .hero-text p {
+      margin-top: 40px;
+      font-size: 18px;
+    }
+
+    .hero-image {
+      flex: 1;
+      min-width: 300px;
+      clip-path: polygon(15% 0%, 100% 0%, 85% 100%, 0% 100%);
+      overflow: hidden;
+      max-height: 600px;
+      max-width: 600px;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .section-title {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 40px;
+    }
+
+    .section-title .highlight {
+      color: var(--accent);
+    }
+
+    .problems, .explaining-detail, .main-reason, .example-section, .returns-table-section, .precovid-returns-section, .other-reasons-section, .macro-crossroads-section, .behavioral-section, .solutions-section, .safety-section, .rethinking-section, .about-me-section {
+      list-style: none;
+      padding: 0;
+      font-size: 20px;
+      line-height: 1.7;
+    }
+
+    .problems li, .explaining-detail li, .main-reason li, .example-section li, .returns-table-section li, .precovid-returns-section li, .other-reasons-section li, .macro-crossroads-section li, .behavioral-section li, .solutions-section li, .safety-section li, .rethinking-section li, .about-me-section li {
+      margin-bottom: 24px;
+    }
+
+    .explaining-detail ul, .main-reason ul, .example-section ul, .returns-table-section ul, .precovid-returns-section ul, .other-reasons-section ul, .macro-crossroads-section ul, .behavioral-section ul, .solutions-section ul, .safety-section ul, .rethinking-section ul, .about-me-section ul {
+      padding-left: 20px;
+    }
+
+    .explaining-detail li, .main-reason li, .example-section li, .returns-table-section li, .precovid-returns-section li, .other-reasons-section li, .macro-crossroads-section li, .behavioral-section li, .solutions-section li, .safety-section li {
+      margin-bottom: 16px;
+      list-style-type: disc;
+    }
+
+    .explaining-detail img,
+    .main-reason img,
+    .example-section img,
+    .returns-table-section img,
+    .precovid-returns-section img,
+    .other-reasons-section img,
+    .macro-crossroads-section img,
+    .behavioral-section img,
+    .solutions-section img,
+    .safety-section img,
+    .rethinking-section img,
+    .about-me-section img { /* Targeted style for images within various sections */
+      max-width: 100%; /* Ensures image doesn't overflow its container */
+      height: auto; /* Maintains aspect ratio */
+      display: block; /* Makes the image a block element */
+      margin: 30px auto 0 auto; /* Centers the image horizontally, adds top margin */
+    }
+
+    /* Specific styling for the image in the "The Main Reason" section to make it smaller */
+    .main-reason img[alt="Return in Mutual Funds and Inflation Rate"] {
+      max-width: 400px; /* Reduced max-width for this specific image */
+      width: 100%; /* Ensures it scales down on smaller screens */
+    }
+
+    .styled-table-container {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 40px;
+        overflow-x: auto; /* Allows horizontal scrolling on small screens if table overflows */
+    }
+
+    .styled-table {
+        width: 100%;
+        max-width: 900px; /* Increased max width for the table */
+        border-collapse: collapse;
+        margin: 20px 0;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+        border-radius: 8px;
+        overflow: hidden; /* Ensures rounded corners apply to content */
+    }
+
+    .styled-table th, .styled-table td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .styled-table th {
+        background-color: #f2f2f2;
+        font-weight: 600;
+        color: var(--text-dark);
+    }
+
+    .styled-table tbody tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+
+    .styled-table tbody tr:hover {
+        background-color: #f0f0f0;
+    }
+
+    .reason-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .reason-icon {
+        font-size: 40px;
+        color: var(--accent);
+        flex-shrink: 0;
+        line-height: 1; /* Adjust line-height to align with text */
+    }
+
+    .reason-content h3 {
+        font-size: 24px;
+        font-weight: 600;
+        margin: 0 0 10px 0;
+    }
+
+    .reason-content p {
+        font-size: 18px;
+        margin: 0;
+    }
+
+    .macro-item {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .macro-value {
+        font-size: 48px;
+        font-weight: 700;
+        color: var(--accent);
+        margin-bottom: 10px;
+    }
+
+    .macro-label {
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-bottom: 15px;
+    }
+
+    .macro-description {
+        font-size: 18px;
+        line-height: 1.6;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .behavioral-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .behavioral-text {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .behavioral-text .list-item {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 25px;
+      align-items: flex-start;
+    }
+
+    .behavioral-text .list-number {
+      font-size: 24px; /* Adjust font size slightly */
+      font-weight: 700;
+      color: var(--text-dark); /* Text color */
+      background-color: #e6f0f7; /* Light blue background as seen in image */
+      padding: 10px 15px; /* Padding inside the box */
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px; /* Fixed width for the box */
+      height: 60px; /* Fixed height for the box */
+      clip-path: polygon(0% 0%, 90% 0%, 100% 50%, 90% 100%, 0% 100%); /* Banner/flag shape */
+      border-radius: 5px; /* Subtle rounding, though clip-path will dominate */
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05); /* Soft shadow */
+    }
+
+    .behavioral-text .item-content h3 {
+      font-size: 24px;
+      font-weight: 600;
+      margin: 0 0 10px 0;
+    }
+
+    .behavioral-text .item-content p {
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .behavioral-image {
+      flex: 1;
+      min-width: 300px;
+      clip-path: polygon(0% 0%, 85% 0%, 100% 100%, 15% 100%); /* Adjusted clip-path for mirrored effect */
+      overflow: hidden;
+      max-height: 600px;
+      max-width: 600px;
+    }
+
+    .behavioral-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .solutions-list .solution-item {
+        margin-bottom: 30px;
+    }
+
+    .solutions-list .solution-title {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: var(--text-dark);
+    }
+
+    .solutions-list ul {
+        list-style: disc;
+        padding-left: 25px;
+    }
+
+    .solutions-list ul li {
+        margin-bottom: 10px;
+        font-size: 18px;
+        line-height: 1.6;
+    }
+
+    .testimonials-section .testimonial-item {
+        margin-bottom: 20px;
+        padding: 20px;
+        background-color: #f9f9f9;
+        border-radius: 8px;
+        border: 1px solid #eee;
+    }
+
+    .testimonials-section .testimonial-text {
+        font-style: italic;
+        margin-bottom: 10px;
+        font-size: 18px;
+        line-height: 1.6;
+    }
+
+    .testimonials-section .testimonial-author {
+        font-weight: 600;
+        text-align: right;
+        display: block;
+        font-size: 16px;
+        color: #555;
+    }
+
+    .rethinking-section .accordion-item {
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .rethinking-section .accordion-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 20px;
+      background-color: #f2f2f2;
+      cursor: pointer;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-dark);
+      transition: background-color 0.3s ease;
+    }
+
+    .rethinking-section .accordion-header:hover {
+      background-color: #e0e0e0;
+    }
+
+    .rethinking-section .accordion-header .arrow-icon {
+      font-size: 24px;
+      transition: transform 0.3s ease;
+    }
+
+    .rethinking-section .accordion-header.active .arrow-icon {
+      transform: rotate(90deg);
+    }
+
+    .rethinking-section .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+      padding: 0 20px;
+      background-color: white;
+    }
+
+    .rethinking-section .accordion-content.open {
+      max-height: 200px; /* Adjust based on expected content height */
+      padding: 15px 20px;
+    }
+
+    .rethinking-section .accordion-content p {
+      font-size: 18px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .rethinking-section .final-message {
+        font-size: 24px;
+        font-weight: 600;
+        text-align: center;
+        margin-top: 50px;
+        line-height: 1.5;
+    }
+
+    .about-me-section {
+      text-align: center; /* Center align all content within about-me-section */
+    }
+
+    .about-me-section .contact-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-top: 20px;
+        justify-content: center; /* Center contact icons */
+        margin-bottom: 40px; /* Add margin at the bottom of contact info */
+    }
+
+    .about-me-section .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 18px;
+        color: var(--text-dark);
+        font-weight: 500;
+        transition: transform 0.2s ease-in-out; /* Smooth transition for hover effect */
+    }
+
+    .about-me-section .contact-item:hover {
+        transform: translateY(-3px); /* Slightly lift on hover */
+        color: var(--accent); /* Change color on hover */
+    }
+
+    .about-me-section .contact-item img {
+        width: 24px;
+        height: 24px;
+        margin: 0; /* Override default image margin */
+        display: inline-block;
+        filter: grayscale(100%); /* Make icons grayscale by default */
+        transition: filter 0.2s ease-in-out; /* Smooth transition for hover effect */
+    }
+
+    .about-me-section .contact-item:hover img {
+        filter: grayscale(0%); /* Restore color on hover */
+    }
+
+
+    @media(max-width: 768px) {
+      section {
+        padding: 60px 20px; /* Adjust section padding for mobile */
+      }
+      section:last-of-type {
+        padding-bottom: 80px; /* Adjusted bottom padding for mobile */
+      }
+      .hero {
+        flex-direction: column;
+      }
+
+      .hero-text h1 {
+        font-size: 34px;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+
+      .problems, .explaining-detail, .main-reason, .example-section, .returns-table-section, .precovid-returns-section, .other-reasons-section, .macro-crossroads-section, .behavioral-section, .solutions-section, .safety-section, .rethinking-section, .about-me-section {
+        font-size: 18px;
+      }
+      .styled-table {
+        font-size: 14px;
+      }
+      .styled-table th, .styled-table td {
+        padding: 10px;
+      }
+      .reason-icon {
+        font-size: 30px;
+      }
+      .reason-content h3 {
+        font-size: 20px;
+      }
+      .macro-value {
+        font-size: 36px;
+      }
+      .macro-label {
+        font-size: 20px;
+      }
+      .behavioral-content {
+        flex-direction: column;
+      }
+      .behavioral-text .list-number {
+        font-size: 20px; /* Smaller font size for mobile */
+        width: 45px; /* Smaller width for mobile */
+        height: 45px; /* Smaller height for mobile */
+      }
+      .behavioral-text .item-content h3 {
+        font-size: 20px;
+      }
+      .solutions-list .solution-title {
+        font-size: 24px;
+      }
+      .solutions-list ul li {
+        font-size: 16px;
+      }
+      .testimonials-section .testimonial-text {
+        font-size: 16px;
+      }
+      .rethinking-section .accordion-header {
+        font-size: 18px;
+        padding: 12px 15px;
+      }
+      .rethinking-section .accordion-content p {
+        font-size: 16px;
+      }
+      .rethinking-section .final-message {
+        font-size: 20px;
+      }
+      .about-me-section .contact-item {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SECTION 1: Hero -->
+  <section class="hero" data-aos="fade-up" data-aos-delay="100">
+    <div class="hero-text">
+      <h1>
+        Why your SIP won't work in<br>
+        Next Business cycles<br>
+        (2025–2032)
+      </h1>
+      <p>Let us Deep dive into it.</p>
+    </div>
+    <div class="hero-image">
+      <img src="z5tKFlX6f3oOS4iJU9rbt (1).avif" alt="Falling Coins">
+    </div>
+  </section>
+
+  <!-- SECTION 2: Problems -->
+  <section data-aos="fade-up" data-aos-delay="200">
+    <div class="section-title">
+      <span class="highlight">5 Problems</span> with SIP
+    </div>
+    <ul class="problems">
+      <li>1. Not knowing when to exit your Positions.</li>
+      <li>2. Paying hefty commissions to AMC companies and in return getting only indices returns.</li>
+      <li>3. Bubble getting formed with SIP Money.</li>
+      <li>4. The main drawback is that SIP doers can't enjoy their profits.</li>
+      <li>5. There could come a period where by investing in SIP your return can be zero — "Time loss of years" (which many people don't understand).</li>
+    </ul>
+  </section>
+
+  <!-- SECTION 3: Explaining Detail -->
+  <section data-aos="fade-up" data-aos-delay="300">
+    <div class="section-title">
+      Explaining the last point in Detail
+    </div>
+    <div class="explaining-detail">
+      <ul>
+        <li>Seeing from various Platforms you must be telling me what Non-sense and rubbish I am talking that SIP can't give us return in coming years.</li>
+        <li>You must be telling me that don't lie we have seen from our own eyes that From last 4-5 years all are getting very nice returns from SIP and Mutual Funds?</li>
+        <li>So let me explain ,</li>
+        <li>From year 2021-2024 Indian market was in Massive bull run , Indices <span style="font-weight: bold;">tripled(3x)</span> within four years.</li>
+      </ul>
+      <img src="WhatsApp-Image-2025-06-18-at-00.14.46.jpeg" alt="Stock Market Chart">
+    </div>
+  </section>
+
+  <!-- SECTION 4: The Main Reason -->
+  <section data-aos="fade-up" data-aos-delay="400">
+    <div class="section-title">
+      The Main Reason Why SIP won't work in coming years.
+    </div>
+    <div class="main-reason">
+      <ul>
+        <li>As we all know Market doesn't remain in <strong> Bull Phase all the time.</strong></li>
+        <li>There are different phases of market as one bull rally is finished in October 2024 and we also witnessed the fall from early 2025 now the markets will mostly remain sideways in technical terms call consolidation for next atleast 2 years.</li>
+        <li>So, the main point here is that your Capital will not grow when you invest in Mutual fund or SIP like it grow in previous 4 years.</li>
+        <li>Expected data of Mutual funds and SIP data for next 2 years.</li>
+      </ul>
+      <img src="WhatsApp-Image-2025-06-18-at-01.00.02.jpeg" alt="Return in Mutual Funds and Inflation Rate">
+    </div>
+  </section>
+
+  <!-- SECTION 5: Example of Mutual Fund Returns in Consolidation Phase (2010-2013) -->
+  <section data-aos="fade-up" data-aos-delay="500">
+    <div class="section-title">
+      Example from 2010-2013
+    </div>
+    <div class="example-section">
+      <ul>
+        <li>Let's take a look at mutual fund returns during the consolidation phase of 2010-2013.</li>
+      </ul>
+      <img src="WhatsApp-Image-2025-06-18-at-00.33.05.jpeg" alt="NIFTY 50 chart showing consolidation from 2010-2013">
+    </div>
+  </section>
+
+  <!-- SECTION 6: Average Returns Table and Explanation (2010-2013) -->
+  <section data-aos="fade-up" data-aos-delay="600">
+    <div class="section-title">
+      Average returns of different Mutual funds schemes from 2010-2013 ( Post recovery of 2008 Markets)
+    </div>
+    <div class="returns-table-section">
+      <div class="styled-table-container" data-aos="fade-right" data-aos-delay="700"> <!-- Added AOS animation -->
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th>Fund Category</th>
+              <th>Approx. CAGR</th>
+              <th>Observations</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Large Cap Equity Funds</td>
+              <td>4% – 6%</td>
+              <td>Tracked Nifty, low returns due to high valuations in 2010</td>
+            </tr>
+            <tr>
+              <td>Flexi Cap / Multi Cap</td>
+              <td>5% – 7%</td>
+              <td>Some alpha via stock picking in midcaps</td>
+            </tr>
+            <tr>
+              <td>Midcap Funds</td>
+              <td>6% – 8%</td>
+              <td>Volatile; sharp fall in 2011, recovery by 2013</td>
+            </tr>
+            <tr>
+              <td>Balanced Funds</td>
+              <td>5% – 6%</td>
+              <td>Equity-debt mix helped smooth volatility</td>
+            </tr>
+            <tr>
+              <td>Debt Funds</td>
+              <td>7% – 8%</td>
+              <td>Outperformed equities due to stable bond yields</td>
+            </tr>
+            <tr>
+              <td>Gold Funds</td>
+              <td>12% – 15% (until 2012)</td>
+              <td>Strong performance until 2012, then corrected</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>But one question arises then how these Fund houses claim that they give approx. 12-13% Cagr?</li>
+        <li>=> Answer is simple your Mutual fund or SIP last over many years, your capital experiences every cycle(uptrend, downtowntrend and consolidation phase).</li>
+        <li>So instead of gaining the major profits in uptrend you only capture small amount of chunk in that phase.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECTION 7: Another Example of Consolidation Period (2017-2020) -->
+  <section data-aos="fade-up" data-aos-delay="800">
+    <div class="section-title">
+      Another example of consolidation period (Pre-covid Phase i.e. 2017-2020)
+    </div>
+    <div class="precovid-returns-section">
+      <div class="styled-table-container" data-aos="fade-left" data-aos-delay="900"> <!-- Added AOS animation -->
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th>Fund Category</th>
+              <th>Approx. CAGR</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Large Cap Equity Funds</td>
+              <td>2% – 5%</td>
+              <td>Hugely reliant on a few stocks (Reliance, HDFC, TCS)</td>
+            </tr>
+            <tr>
+              <td>Flexi/Multicap Funds</td>
+              <td>0% – 3%</td>
+              <td>Suffered due to mid/smallcap allocation</td>
+            </tr>
+            <tr>
+              <td>Midcap Funds</td>
+              <td>–2% to 2%</td>
+              <td>Sharp fall after 2018 peak, flat to negative CAGR</td>
+            </tr>
+            <tr>
+              <td>Smallcap Funds</td>
+              <td>–4% to 0%</td>
+              <td>Big correction, recovery only post-2020</td>
+            </tr>
+            <tr>
+              <td>Balanced / Hybrid Funds</td>
+              <td>2% – 4%</td>
+              <td>Some downside protection</td>
+            </tr>
+            <tr>
+              <td>Debt Funds</td>
+              <td>6% – 8%</td>
+              <td>Clearly outperformed equities</td>
+            </tr>
+            <tr>
+              <td>Gold Funds</td>
+              <td>~11% CAGR</td>
+              <td>Strong haven buying during uncertainty</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>The returns are negative also can you believe it!!</li>
+        <li>That was one of the reason why SIP and Mutual funds were not that famous before Covid.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECTION 8: Other reasons why Markets can consolidate in next 2-3 years -->
+  <section data-aos="fade-up" data-aos-delay="1000">
+    <div class="section-title">
+      Other reasons why Markets can consolidate in next 2-3 years
+    </div>
+    <div class="other-reasons-section">
+      <div class="reason-item">
+        <span class="reason-icon">🌍</span>
+        <div class="reason-content">
+          <h3>1.Global Volatility & Geopolitical Risks</h3>
+          <p>Global Slowdown<br>A global economic slowdown directly impacts India's exports and demand for its IT services, crucial components of its growth. Reduced international trade and investment flows can create headwinds for corporate earnings.</p>
+        </div>
+      </div>
+      <div class="reason-item">
+        <span class="reason-icon">🗺️</span>
+        <div class="reason-content">
+          <h3>Geopolitical Tensions</h3>
+          <p>Escalating geopolitical tensions lead to supply chain disruptions and volatile commodity prices. These external shocks can unpredictably impact Indian businesses and overall market stability, affecting investment returns.</p>
+        </div>
+      </div>
+      <div class="reason-item">
+        <span class="reason-icon">⬇️</span>
+        <div class="reason-content">
+          <h3>FII Outflows</h3>
+          <p>The potential for significant Foreign Institutional Investor (FII) withdrawals poses a risk. In times of global uncertainty, foreign investors often pull capital from emerging markets, leading to market corrections and liquidity issues.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 9: Macroeconomic Crossroads: Inflation & Interest Rates -->
+  <section data-aos="fade-up" data-aos-delay="1100">
+    <div class="section-title">
+      2. Macroeconomic Crossroads: Inflation & Interest Rates
+    </div>
+    <div class="macro-crossroads-section">
+      <div class="macro-item">
+        <div class="macro-value">2.82%</div>
+        <div class="macro-label">May 2025 CPI</div>
+        <div class="macro-description">
+          India's retail CPI frequently recedes the RBI's 4% target, indicating persistent inflation. This enhances purchasing power, and but also impacts the fixed return rate of the fixed assets class especially the FD's
+        </div>
+      </div>
+      <div class="macro-item">
+        <div class="macro-value">5.5%</div>
+        <div class="macro-label">RBI Repo Rate</div>
+        <div class="macro-description">
+          Higher interest rates, with the RBI repo rate at 5.5%, increase borrowing costs for businesses. This directly affects corporate earnings growth and can depress stock valuations, potentially hindering SIP returns.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 10: Behavioral Overconfidence & Fund Flow Traps -->
+  <section class="behavioral-section" data-aos="fade-up" data-aos-delay="1200">
+    <div class="section-title">
+      3.Behavioral Overconfidence & Fund Flow Traps
+    </div>
+    <div class="behavioral-content">
+      <div class="behavioral-text">
+        <div class="list-item">
+          <span class="list-number">1</span>
+          <div class="item-content">
+            <h3>FOMO-Driven Inflows</h3>
+            <p>Record SIP inflows, exceeding ₹19,270 crore monthly in March 2024, signal a fear-of-missing-out (FOMO) driven market. This surge in liquidity can inflate valuations beyond sustainable levels, setting up investors for potential disappointment.</p>
+          </div>
+        </div>
+        <div class="list-item">
+          <span class="list-number">2</span>
+          <div class="item-content">
+            <h3>Unrealistic Expectations</h3>
+            <p>Many investors harbor unrealistic expectations of guaranteed, outsized returns from SIPs, especially after a prolonged bull run. This overconfidence can lead to poor decision-making when markets inevitably correct.</p>
+          </div>
+        </div>
+        <div class="list-item">
+          <span class="list-number">3</span>
+          <div class="item-content">
+            <h3>Herd Mentality</h3>
+            <p>A prevalent herd mentality leads to concentrated buying in already overvalued market segments. This lack of diversification and critical analysis exposes investors to higher risks, as corrections in these segments can be severe.</p>
+          </div>
+        </div>
+      </div>
+      <div class="behavioral-image">
+        <img src="WhatsApp Image 2025-06-20 at 00.48.10.jpeg" alt="Behavioral Overconfidence Image">
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 11: Solutions & How we can help you? -->
+  <section class="solutions-section" data-aos="fade-up" data-aos-delay="1300">
+    <div class="section-title">
+      So What are the solutions & How we can help you?
+    </div>
+    <div class="solutions-list">
+      <div class="solution-item">
+        <h3 class="solution-title">1.Bulk Buying</h3>
+        <ul>
+          <li>Similar to Mutual funds we will Deploy Some corpus but at the correct time and curated to specific sectors only not like fund houses that we will deploy the capital to every Sectors(which lessens the return).</li>
+          <li>We will don't do typical Systemic investment plan instead we will try to deploy when the markets will be rewarding and fairly or undervalued.</li>
+          <li>According to your Risk management and future planning we will guide you what type of investing will be suitable for you and help to beat the returns of all the fund houses.</li>
+          <li>Incase of emergency cash can be immediately withdraw and no rigor compulsion of investing at every juncture of a time.</li>
+        </ul>
+      </div>
+      <div class="solution-item">
+        <h3 class="solution-title">2.Specially curated Portfolio's for salaried employees</h3>
+        <ul>
+          <li>If any working professional who doesn't have fix corpus, then we make a particular thematic or multi-thematic portfolio for them so they can invest in that every month.</li>
+          <li>That will only comprise of Sectors and stocks well researched by our team , so that these special portfolio with systematic investment will help to beat the returns of Indices as well as mutual-funds.</li>
+          <li>Also Incase of emergency one can withdraw their cash.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 12: Safety Concerns & Testimonials -->
+  <section class="safety-section" data-aos="fade-up" data-aos-delay="1400">
+    <div class="section-title">
+      Safety Concerns
+    </div>
+    <ul>
+      <li>Each and every transactions will be done in your Demat account.</li>
+      <li>Your portfolio's will be managed by us.</li>
+      <li>No hidden charges.</li>
+      <li>Very few amount of risks involved in these as all Research are carried out after intense data driven outcomes.</li>
+      <li>And even if Markets don't consolidate and continue it's bull run we will adapt to market conditions swiftly and re-design the portfolio.</li>
+    </ul>
+
+    <div class="section-title" style="margin-top: 60px;">
+      Testimonials:
+    </div>
+    <div class="testimonials-section">
+      <div class="testimonial-item">
+        <p class="testimonial-text">It has been less than 6 months since we started our Services.</p>
+        <p class="testimonial-text">But these is a Trade we took in our bulk buying plan in a IT sector as our client wanted to do Thematic Investment in IT sector.</p>
+        <p class="testimonial-text">In less than 5 months, we saw nearly 50% returns – outperforming what mutual funds delivered over the entire 3-year period.</p>
+        <img src="WhatsApp Image 2025-06-20 at 00.48.30.jpeg" alt="AFFLE stock performance screenshot">
+      </div>
+      <p style="text-align: center; margin-top: 20px; font-size: 16px;">Many more examples are there</p>
+    </div>
+  </section>
+
+  <!-- SECTION 13: Rethinking Investment: Beyond Blind SIPs -->
+  <section class="rethinking-section" data-aos="fade-up" data-aos-delay="1500">
+    <div class="section-title">
+      Rethinking Investment: Beyond Blind SIPs
+    </div>
+    <div class="accordion-container">
+      <div class="accordion-item">
+        <div class="accordion-header">
+          Active Management
+          <span class="arrow-icon">▶</span>
+        </div>
+        <div class="accordion-content">
+          <p>Focus on bottom-up stock picking and identifying quality businesses with strong fundamentals, regardless of broad market trends. This approach emphasizes individual company strength over market momentum.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header">
+          Strategic Asset Allocation
+          <span class="arrow-icon">▶</span>
+        </div>
+        <div class="accordion-content">
+          <p>Diversify beyond equities by considering debt, gold, and international equities. These asset classes can provide stability and growth opportunities, acting as a hedge against equity market volatility.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header">
+          Flexible Investing
+          <span class="arrow-icon">▶</span>
+        </div>
+        <div class="accordion-content">
+          <p>Explore dynamic SIPs or value averaging, where investment amounts are adjusted based on market valuations. This allows investors to buy more when markets are low and less when they are high, optimizing returns.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header">
+          Capital Preservation
+          <span class="arrow-icon">▶</span>
+        </div>
+        <div class="accordion-content">
+          <p>In potentially volatile cycles, prioritizing capital preservation is crucial. This involves focusing on less risky investments and maintaining a higher cash position to capitalize on future market opportunities or mitigate losses during downturns.</p>
+        </div>
+      </div>
+    </div>
+    <p class="final-message">So Reinvent and detach yourselves from the trap of SIP and start new way of Investing with us.</p>
+  </section>
+
+  <!-- SECTION 14: About Me -->
+  <section class="about-me-section" data-aos="fade-up" data-aos-delay="1600">
+    <div class="section-title">
+      About Me
+    </div>
+    <h3 style="font-size: 28px; font-weight: 700; margin-bottom: 20px; text-align: center;">ADITYA KOTHARI</h3>
+    <p style="text-align: center; font-size: 18px; line-height: 1.6; max-width: 800px; margin: 0 auto 30px auto;">
+      I am a finance and technology professional with a B.Tech from Pandit Deendayal Energy University and
+      deep expertise in investment strategy, currently on the path to CFA charterholder status. I provide
+      structured portfolio management and tactical trading services tailored to individual goals and backed
+      by data-driven insights and experience of more than 2 years in investing.
+    </p>
+    <div class="contact-info">
+      <span class="contact-item"><img src="https://img.icons8.com/ios-filled/50/2d3543/phone.png" alt="Phone Icon">+91-9898596429</span>
+      <span class="contact-item"><img src="https://img.icons8.com/ios-filled/50/2d3543/email.png" alt="Email Icon"> adityakothari017@email.com</span>
+      <span class="contact-item"><img src="https://img.icons8.com/color/48/000000/whatsapp--v1.png" alt="WhatsApp Icon"> WhatsApp: +91-9898596429</span>
+    </div>
+  </section>
+
+  <!-- AOS for scroll animation -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ once: true });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const accordionHeaders = document.querySelectorAll('.rethinking-section .accordion-header');
+
+      accordionHeaders.forEach(header => {
+        header.addEventListener('click', () => {
+          const content = header.nextElementSibling; // Get the content div
+          const arrowIcon = header.querySelector('.arrow-icon');
+
+          // Toggle 'active' class on the header
+          header.classList.toggle('active');
+
+          // Toggle 'open' class on the content
+          if (content.classList.contains('open')) {
+            content.classList.remove('open');
+            content.style.maxHeight = null; // Collapse the content
+          } else {
+            content.classList.add('open');
+            // Set max-height to scrollHeight to allow smooth transition to full height
+            content.style.maxHeight = content.scrollHeight + "px";
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
